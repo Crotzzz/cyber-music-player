@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.log
+
+# 音乐文件不入库，但保留目录
+music/*
+!music/.gitkeep
+
+# Agent 工具配置（本机使用，不入库）
+.claude/
+.agents/

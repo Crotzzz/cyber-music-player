@@ -1,0 +1,9 @@
+import { createApp } from './app.js'
+import { config } from './config.js'
+
+const app = createApp()
+
+app.listen(config.port, () => {
+  console.log(`[server] listening on http://localhost:${config.port}`)
+  console.log(`[server] music dir: ${config.musicDir}`)
+})
