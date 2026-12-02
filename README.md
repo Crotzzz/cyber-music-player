@@ -2,6 +2,14 @@
 
 赛博朋克风格的本地音乐播放器：浏览本地曲库、搜索并下载 ccMixter 的 Creative Commons 音乐、播放时显示音频律动可视化。
 
+## 界面预览
+
+| 频谱模式 | 波形模式 |
+|---|---|
+| ![频谱模式](docs/screenshots/desktop-spectrum.png) | ![波形模式](docs/screenshots/desktop-waveform.png) |
+
+<img src="docs/screenshots/mobile.png" alt="窄屏布局" width="420" />
+
 ## 环境要求
 
 - Node.js 18+（推荐 20 及以上）
