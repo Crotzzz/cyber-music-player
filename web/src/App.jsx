@@ -4,11 +4,18 @@ import SearchPanel from './components/SearchPanel.jsx'
 import PlayerControls from './components/PlayerControls.jsx'
 import Visualizer from './components/Visualizer.jsx'
 import { useAudioPlayer } from './hooks/useAudioPlayer.js'
+import { useVisualizerMode } from './hooks/useVisualizerMode.js'
 import { getTracks } from './api.js'
+
+const MODE_OPTIONS = [
+  { value: 'spectrum', label: '频谱' },
+  { value: 'wave', label: '波形' }
+]
 
 export default function App() {
   const [tracks, setTracks] = useState([])
   const [loading, setLoading] = useState(true)
+  const { mode, setMode } = useVisualizerMode()
   const player = useAudioPlayer(tracks)
 
   async function loadTracks() {
@@ -35,8 +42,23 @@ export default function App() {
       </header>
       <main className="workspace">
         <section className="panel visualizer-panel" aria-label="可视化区域">
-          <h2 className="panel-title">音频律动</h2>
-          <Visualizer player={player} />
+          <div className="visualizer-heading">
+            <h2 className="panel-title">音频律动</h2>
+            <div className="mode-switch" role="group" aria-label="律动形式">
+              {MODE_OPTIONS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  className="mode-button"
+                  aria-pressed={mode === option.value}
+                  onClick={() => setMode(option.value)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <Visualizer player={player} mode={mode} />
         </section>
         <PlayerControls player={player} />
         <SearchPanel onDownloaded={loadTracks} />
